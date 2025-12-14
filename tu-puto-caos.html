@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISTEMA CRÍTICO FALLIDO - ALERTA ROJA</title>
+    <style>
+        body {
+            font-family: 'Press Start 2P', cursive; /* Fuente pixelada, para más efecto hacker */
+            background-color: #000;
+            color: #0F0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden; /* Esconde las barras de scroll */
+            text-align: center;
+            cursor: none; /* Esconde el cursor */
+            transition: background-color 0.05s ease; /* Transición para el parpadeo */
+        }
+
+        @keyframes glitch {
+            0% { text-shadow: 2px 0 red, -2px 0 blue; transform: skewX(0.5deg); }
+            25% { text-shadow: -2px 0 red, 2px 0 blue; transform: skewX(-0.5deg); }
+            50% { text-shadow: 2px 0 green, -2px 0 purple; transform: skewX(1deg); }
+            75% { text-shadow: -2px 0 yellow, 2px 0 cyan; transform: skewX(-1deg); }
+            100% { text-shadow: 2px 0 red, -2px 0 blue; transform: skewX(0.5deg); }
+        }
+
+        h1, h2 {
+            font-size: 3em;
+            margin: 10px;
+            text-transform: uppercase;
+            animation: glitch 0.1s infinite alternate;
+        }
+
+        #message {
+            font-size: 1.5em;
+            margin-top: 20px;
+            color: yellow;
+            animation: glitch 0.2s infinite alternate;
+        }
+
+        .button-start {
+            background-color: red;
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.8em;
+            border: 3px solid white;
+            border-radius: 10px;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 0 20px red;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: absolute;
+            z-index: 100;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .button-start:hover {
+            transform: translate(-50%, -50%) scale(1.05);
+            box-shadow: 0 0 30px orange;
+        }
+
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99;
+            color: white;
+            font-size: 2em;
+            text-align: center;
+        }
+
+        /* Agrega esta fuente para el efecto retro */
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+    </style>
+</head>
+<body>
+
+    <div id="overlay">
+        <button class="button-start" id="startButton">INICIAR SISTEMA DEFENSAS (CLICK PARA CAOS)</button>
+    </div>
+
+    <h1>!!!! ERROR CRÍTICO !!!!</h1>
+    <h2 id="status">INICIANDO PROTOCOLO DE EXTERMINIO</h2>
+    <div id="message"></div>
+
+    <audio id="siren" loop preload="auto">
+        <!-- Audio de sirena/alarma ruidosa - base64 de un simple tono cuadrado -->
+        <source src="data:audio/wav;base64,UklGRqCAAABXQVZFZm10IBAAAAABAAEARgAAIAQAAJABAAABACAACHAgAAAdAQAAAAgAZGF0YUAAAJAAAD0AAPcAAMUAADf4//wDAAQAAAEEAAAd6APkAASAEAAAR9AA4APkAIgA8AAsADgARADMAIgAcACQAJwAuADAAMwA2ADkAPAA/AEMARwBMAFUAVgBZAFAAUgBVAFMAUQBQAE8APQA2AC8AJQASAPkA//4AAAACAAQAAAYAAAAMAAAAIAAAAD0AAAA3APwB/QASAAIAEwALABoADAAZAAsAGAAOAD0AKwAUAO4A7wAPAP8AAQAIADsAGgABAAkAIwAZAPAAAgAkAGMAOwASACwAPQAsA+4AFgAnADsAKwAtAPcADwALACMAOAApAPcABgADAA0ALAAiAPUADQAnADIAJwAdADQAIAAjACYAMQAjADQAJQAmADAALAAhACAAKAAnADYANgAxADIAMQAqADYALQAqACoALAAqACgAKQAoADAAKwApACIAIwAhACQAIwAcABkAFwATABEAFQAPAA0ADQAUAA0ADQASABAADgAQABAADQAQAAwAAwAUAAAABgAFAPoAAAAFAA8ABAALAC4AJAAaAP0AAPgA/QA+APoAPwD4AP8A+QD6AP8APwD4APoAPQD5APcAPQD2AP0APQDzAPgAPQDuAPYAOgDvAPAAPgDzAPUAPgDyAPAAPgDwAPMAOgDrAPUAPQDrAPQAPgDvAPMAOwDwAPQAPQDzAPUAPgD1APUAPgD3APUAPgD3APQAPwD2APQAPgD2APQAPgD3APQAPwD3APQAPgD3APQAPwD2APQAPwD1APQAPwD1APQAPgD1APAAPwD1APAAPgD0APAAPgDzAPQAPgDzAPAAPgDyAPMAPgDzAPMAPgDyAPMAPwDyAPAAPgDyAPMAPgDyAPMAPgDyAPMAPwDyAPMAPgDyAPAAPwDyAPAAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPAAPwDyAPMAPwDyAPAAPwDyAPMAPwDyAPMAPwDyAPAAPwDyAPMAPwDyAPMAPwDyAPAAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPAAPwDyAPMAPwDyAPMAPwDyAPAAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPAAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPAAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPAAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPAAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPAAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPAAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPAAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyAPMAPwDyc/w=" type="audio/wav">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        const body = document.body;
+        const h1 = document.querySelector('h1');
+        const statusElement = document.getElementById('status');
+        const messageElement = document.getElementById('message');
+        const startButton = document.getElementById('startButton');
+        const overlay = document.getElementById('overlay');
+        const sirenAudio = document.getElementById('siren');
+
+        let interval1, interval2, interval3;
+
+        const colors = ['#FF0000', '#00FF00', '#0000FF', '#FFFF00', '#00FFFF', '#FF00FF', '#FF8C00', '#8A2BE2'];
+        const messages = [
+            "Descarga iniciada... 0%", "Inyectando payload... 15%", "Corrompiendo kernel... 30%",
+            "Acceso root concedido... 45%", "Borrado de datos críticos... 60%", "Desactivando seguridad... 75%",
+            "¡El teléfono ha sido poseído! 90%", "ERROR: SISTEMA IRRECUPERABLE! 100%"
+        ];
+        const initialStatusTexts = [
+            "CONEXIÓN FALLIDA",
+            "PROTOCOLOS DE SEGURIDAD ELIMINADOS",
+            "ACCESO REMOTO ESTABLECIDO",
+            "ADVERTENCIA: INTEGRIDAD DEL SISTEMA COMPROMETIDA",
+            "ERROR 404: ESTABILIDAD NO ENCONTRADA",
+            "CRITICAL SYSTEM FAILURE IMMINENT",
+            "HACKEO DETECTADO: NO DESCONECTAR EL DISPOSITIVO"
+        ];
+        let messageIndex = 0;
+        let statusIndex = 0;
+
+        // Función para entrar en pantalla completa (requiere interacción del usuario en la mayoría de los navegadores)
+        function goFullscreen() {
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen();
+            } else if (document.documentElement.mozRequestFullScreen) { /* Firefox */
+                document.documentElement.mozRequestFullScreen();
+            } else if (document.documentElement.webkitRequestFullscreen) { /* Chrome, Safari and Opera */
+                document.documentElement.webkitRequestFullscreen();
+            } else if (document.documentElement.msRequestFullscreen) { /* IE/Edge */
+                document.documentElement.msRequestFullscreen();
+            }
+        }
+
+        // Función para iniciar todo el desmadre
+        function startChaos() {
+            overlay.style.display = 'none'; // Esconde el botón de inicio
+            goFullscreen(); // Intenta pantalla completa
+
+            // Parpadeo de fondo
+            interval1 = setInterval(() => {
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                body.style.backgroundColor = randomColor;
+                h1.style.color = colors[Math.floor(Math.random() * colors.length)];
+            }, 50); // Muy rápido para un buen parpadeo
+
+            // Mensajes de estado y vibración
+            interval2 = setInterval(() => {
+                statusElement.textContent = initialStatusTexts[statusIndex];
+                statusIndex = (statusIndex + 1) % initialStatusTexts.length;
+
+                // Mensajes de "descarga"
+                if (messageIndex < messages.length) {
+                    messageElement.textContent = messages[messageIndex];
+                    messageIndex++;
+                } else {
+                    messageElement.textContent = "Reinicio necesario para recuperar datos. ¡BUENO, BONITO Y BARATO!";
+                    messageElement.style.color = '#FFF';
+                }
+
+                // Vibración constante si el navegador lo soporta
+                if (navigator.vibrate) {
+                    navigator.vibrate([100, 50, 100, 50, 100, 50, 100, 50]); // Pequeñas vibraciones rápidas
+                }
+            }, 500); // Cambia el mensaje y vibra cada medio segundo
+
+            // Reproducción de sonido si es posible (muchos navegadores bloquean autoplay sin interacción)
+            // Ya que el botón es una interacción, debería funcionar.
+            sirenAudio.play().catch(error => {
+                console.log("No se pudo reproducir el audio automáticamente, el usuario debe interactuar más.", error);
+            });
+
+            // CONSUMO DE CPU INTENSIVO PARA LENTIFICAR EL TELÉFONO
+            // Esto hace que el navegador esté muy ocupado y el teléfono se sienta lento y caliente.
+            interval3 = setInterval(() => {
+                let result = 0;
+                for (let i = 0; i < 1000000; i++) { // Loop que consume CPU
+                    result += Math.sin(i) * Math.cos(i) * Math.tan(i);
+                }
+                // console.log("CPU hogging:", result); // Para ver que está trabajando
+            }, 10); // Ejecuta esto muy a menudo
+        }
+
+        startButton.addEventListener('click', startChaos);
+
+        // Intenta prevenir que se salga de pantalla completa o cierre la pestaña (no siempre funciona)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' || e.keyCode === 27) {
+                // Previene el comportamiento por defecto de 'Esc' para salir de fullscreen,
+                // aunque el navegador podría ignorarlo por seguridad.
+                e.preventDefault();
+            }
+        });
+        window.addEventListener('beforeunload', (event) => {
+            // Este mensaje puede aparecer al intentar cerrar la pestaña,
+            // pero el usuario siempre tiene la opción de forzar el cierre.
+            event.returnValue = '¡Estás a punto de perder todos tus datos irremediablemente!';
+        });
+
+    </script>
+</body>
+</html>
